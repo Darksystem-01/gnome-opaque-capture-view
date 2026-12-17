@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.log
+*.deb
+*.so
+*.so.*
+build/
+build-*/
+*.webm
+*.mp4

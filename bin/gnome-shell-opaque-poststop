@@ -1,0 +1,29 @@
+#!/bin/sh
+# If GNOME Shell fails unexpectedly, use the system Mutter at the next login.
+set -eu
+stop_marker=/home/user/.config/opaque-capture/intentional-stop
+active_marker="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/opaque-capture-local-mutter-active"
+shell_failure_marker="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/gnome-shell-disable-extensions"
+used_local_mutter=false
+if [ -e "$active_marker" ]; then
+  used_local_mutter=true
+  /usr/bin/unlink "$active_marker" 2>/dev/null || true
+fi
+if [ -e "$stop_marker" ]; then
+  /usr/bin/unlink "$stop_marker"
+  # A Shell crash while logging out must not make the next login disable
+  # the user's dock, panel indicators, and other extensions.
+  if [ -e "$shell_failure_marker" ]; then
+    /usr/bin/unlink "$shell_failure_marker" 2>/dev/null || true
+  fi
+  exit 0
+fi
+if [ "${SERVICE_RESULT:-success}" != success ]; then
+  /usr/bin/mkdir -p /home/user/.config/opaque-capture
+  /usr/bin/touch /home/user/.config/opaque-capture/disabled
+  # Retry with the system Mutter and the user's extensions. If that Shell
+  # fails too, GNOME's normal extension safety fallback remains available.
+  if [ "$used_local_mutter" = true ] && [ -e "$shell_failure_marker" ]; then
+    /usr/bin/unlink "$shell_failure_marker" 2>/dev/null || true
+  fi
+fi

@@ -1,0 +1,27 @@
+#!/bin/sh
+# Load the matching, locally built Mutter only for GNOME Shell.
+set -eu
+
+libdir=/home/user/.local/opt/opaque-mutter/lib
+disabled=/home/user/.config/opaque-capture/disabled
+expected_version=50.1-0ubuntu2.6
+installed_version=$(dpkg-query -W -f='${Version}' libmutter-18-0 2>/dev/null || true)
+active_marker="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/opaque-capture-local-mutter-active"
+# A previous Shell process must never determine this process's fallback.
+if [ -e "$active_marker" ]; then
+  /usr/bin/unlink "$active_marker" 2>/dev/null || true
+fi
+
+if [ ! -e "$disabled" ] &&
+   [ "$installed_version" = "$expected_version" ] &&
+   [ -r "$libdir/libmutter-18.so.0" ]; then
+  LD_LIBRARY_PATH="$libdir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
+    /usr/bin/gnome-shell --version >/dev/null 2>&1 && {
+      export LD_LIBRARY_PATH="$libdir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+      export MUTTER_TEST_OPAQUE_CAPTURE=1
+      printf '%s\n' "$$" > "$active_marker" || true
+      echo 'opaque-capture: using local Mutter for this GNOME Shell session' >&2
+    }
+fi
+
+exec /usr/bin/gnome-shell "$@"

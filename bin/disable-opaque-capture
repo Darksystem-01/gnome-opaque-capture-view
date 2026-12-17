@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+mkdir -p /home/user/.config/opaque-capture
+touch /home/user/.config/opaque-capture/disabled
+printf '%s\n' 'Opaque capture disabled for the next GNOME login. Log out and back in.'

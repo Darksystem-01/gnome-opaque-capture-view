@@ -1,0 +1,14 @@
+{
+  "name": "Screencast Service Recovery",
+  "description": "Retries connecting to org.gnome.Shell.Screencast if initial startup timed out so Ctrl+Shift+Alt+R keeps working.",
+  "uuid": "screencast-recovery@local",
+  "shell-version": [
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50"
+  ],
+  "version": 1
+}

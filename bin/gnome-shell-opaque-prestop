@@ -1,0 +1,5 @@
+#!/bin/sh
+# systemd runs ExecStop for an intentional logout, restart, or shutdown.
+set -eu
+mkdir -p /home/user/.config/opaque-capture
+touch /home/user/.config/opaque-capture/intentional-stop
