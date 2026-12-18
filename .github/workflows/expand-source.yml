@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Verify and extract source
         run: |
-          echo "ea1175baca227529e3ab80e80067aa400b0bf2e388a22dbec80fc68a5979fe2c  gnome-opaque-capture-public-clean.tar.xz" | sha256sum -c -
+          echo "1f46f21c085e85393088b834d151b2fb7a267d7d8dd074288b27e3354839c7c5  gnome-opaque-capture-public-clean.tar.xz" | sha256sum -c -
           tar -xJf gnome-opaque-capture-public-clean.tar.xz --strip-components=1
       - name: Commit expanded files
         run: |
